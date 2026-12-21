@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NuroSpark — Premium Psychology Education & Mental Wellness Platform
 
-## Getting Started
+Complete redesign and full-stack Next.js App Router rebuild of **NuroSpark** (`https://www.nurospark.com`), operated by **Neurospark Counselling Services Private Limited**.
 
-First, run the development server:
+## Highlights
+
+- **Editorial visual system** built with Tailwind CSS v4, `Plus Jakarta Sans` + `DM Sans` (`next/font/google`), bespoke art-directed photography, restrained purple (`#6554C0`), deep navy (`#17233B`), muted teal (`#8AB9B0`), and warm off-white (`#FAF9F6`).
+- **17 preserved NuroSpark programs** across Certification, Diploma, Master's, Short Courses, and Professional Development — searchable, filterable, sortable, and side-by-side comparable.
+- **Individual course landing pages** (`/courses/[slug]`) with curriculum accordions, eligibility, outcomes, faculty, FAQs, sticky enquiry CTA, Course JSON-LD, and Razorpay checkout modal.
+- **Confidential counselling directory & booking flow** (`/counselling`) with language/specialisation filters and date/time/format booking requests.
+- **Interactive self-reflection assessments** (`/assessments`) with live progress tracking, scoring, non-diagnostic disclaimers, optional lead capture, and downloadable summary reports.
+- **Resources & editorial blogs** (`/resources`, `/resources/[slug]`) with Article JSON-LD, sharing, and downloadable guides.
+- **Protected Admin CMS Dashboard** (`/admin` via `/login`) with role-based session auth, Leads CRM + CSV export, Course publishing, Bookings, Payments, Articles, Site Settings, and an explicit **Verification Queue** flagging unverified legacy site claims.
+- **Backend security & integrations**: Zod validation, honeypot spam protection, rate limiting, HMAC-SHA256 `HttpOnly` session cookies, server-verified Razorpay checkout + webhook verification, and configurable CRM dispatch (HubSpot / Zoho / Freshsales / webhook).
+
+## Quick Start
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Admin Sign-In Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set these in `.env.local` (or Vercel Environment Variables):
 
-## Learn More
+```env
+AUTH_SECRET="generate-a-long-random-secret"
+ADMIN_EMAIL="admin@nurospark.com"
+ADMIN_PASSWORD="your-strong-password"
+```
 
-To learn more about Next.js, take a look at the following resources:
+When running in local preview without `ADMIN_PASSWORD` set, the runtime falls back to a preview password — **always configure `AUTH_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in production**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database Setup (PostgreSQL + Prisma)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app includes a full PostgreSQL schema in [`prisma/schema.prisma`](prisma/schema.prisma). Out of the box, preview deployments run smoothly using the pre-seeded unified store in `src/lib/store.ts` so every form, course filter, booking, assessment, and CMS action works immediately without blocking on database provisioning.
 
-## Deploy on Vercel
+To connect managed PostgreSQL (e.g., Neon, Supabase, or RDS):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install prisma @prisma/client
+npx prisma generate
+npx prisma db push
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Phase 1 audit, sitemap, design system, verification flags & component map
+- [`docs/API.md`](docs/API.md) — REST API endpoint reference
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Vercel & GitHub production deployment guide
+- [`docs/TESTING_CHECKLIST.md`](docs/TESTING_CHECKLIST.md) — QA, accessibility, SEO, security & payment checklist
+- [`.env.example`](.env.example) — Required & optional environment variables

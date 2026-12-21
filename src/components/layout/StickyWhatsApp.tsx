@@ -19,9 +19,9 @@ export function StickyWhatsApp({ whatsappNumber }: { whatsappNumber: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with NuroSpark on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#17233B] text-white px-4 py-3 text-sm font-semibold shadow-lg ring-1 ring-white/15 hover:bg-[#3D7B70] transition-colors"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#0F1412] text-white px-4 py-3 text-sm font-semibold shadow-lg ring-1 ring-white/15 hover:bg-[#166534] transition-colors"
     >
-      <MessageCircle className="h-4.5 w-4.5 text-[#8AB9B0]" aria-hidden="true" />
+      <MessageCircle className="h-4.5 w-4.5 text-[#4ADE80]" aria-hidden="true" />
       <span className="hidden sm:inline">Ask on WhatsApp</span>
     </a>
   );

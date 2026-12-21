@@ -38,21 +38,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center py-14 px-4 bg-[#FAF9F6]">
-      <div className="w-full max-w-md rounded-3xl bg-white border border-[#E6E2DA] p-8 sm:p-10 shadow-sm space-y-6">
+    <div className="min-h-[75vh] flex items-center justify-center py-14 px-4 bg-[#F8FAF8]">
+      <div className="w-full max-w-md rounded-3xl bg-white border border-[#DFE6E0] p-8 sm:p-10 shadow-sm space-y-6">
         <div className="space-y-3 text-center flex flex-col items-center">
           <BrandLogo />
-          <h1 className="font-heading text-2xl font-bold text-[#17233B] pt-2">
+          <h1 className="font-heading text-2xl font-bold text-[#0F1412] pt-2">
             Staff &amp; CMS Sign In
           </h1>
-          <p className="text-sm text-[#5D6473]">
+          <p className="text-sm text-[#526056]">
             Access the NuroSpark admin dashboard to manage courses, leads, bookings, payments, and verified site metrics.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#17233B] mb-1.5">Email Address</label>
+            <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">Email Address</label>
             <input
               type="email"
               required
@@ -60,11 +60,11 @@ export default function LoginPage() {
               placeholder="admin@nurospark.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 py-3 text-sm focus:bg-white focus:border-[#6554C0] focus:outline-none"
+              className="w-full rounded-xl border border-[#D2DDD4] bg-[#F8FAF8] px-4 py-3 text-sm focus:bg-white focus:border-[#15803D] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#17233B] mb-1.5">Password</label>
+            <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">Password</label>
             <input
               type="password"
               required
@@ -72,7 +72,7 @@ export default function LoginPage() {
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 py-3 text-sm focus:bg-white focus:border-[#6554C0] focus:outline-none"
+              className="w-full rounded-xl border border-[#D2DDD4] bg-[#F8FAF8] px-4 py-3 text-sm focus:bg-white focus:border-[#15803D] focus:outline-none"
             />
           </div>
 
@@ -85,24 +85,24 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#17233B] py-3.5 text-sm font-semibold text-white hover:bg-[#6554C0] transition-colors cursor-pointer disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1412] py-3.5 text-sm font-semibold text-white hover:bg-[#15803D] transition-colors cursor-pointer disabled:opacity-60"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
             Sign In to Dashboard
           </button>
         </form>
 
-        <div className="rounded-xl bg-[#FAF9F6] border border-[#E6E2DA] p-3.5 text-[11.5px] text-[#5D6473] space-y-1">
-          <p className="flex items-center gap-1.5 font-semibold text-[#17233B]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#3D7B70]" /> Secure Session Authentication
+        <div className="rounded-xl bg-[#F8FAF8] border border-[#DFE6E0] p-3.5 text-[11.5px] text-[#526056] space-y-1">
+          <p className="flex items-center gap-1.5 font-semibold text-[#0F1412]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#166534]" /> Secure Session Authentication
           </p>
           <p>
-            Configure <code className="text-[#17233B]">ADMIN_EMAIL</code>, <code className="text-[#17233B]">ADMIN_PASSWORD</code>, and <code className="text-[#17233B]">AUTH_SECRET</code> in Vercel environment variables before production launch. See <code className="text-[#17233B]">README.md</code> for setup instructions.
+            Configure <code className="text-[#0F1412]">ADMIN_EMAIL</code>, <code className="text-[#0F1412]">ADMIN_PASSWORD</code>, and <code className="text-[#0F1412]">AUTH_SECRET</code> in Vercel environment variables before production launch. See <code className="text-[#0F1412]">README.md</code> for setup instructions.
           </p>
         </div>
 
-        <p className="text-center text-xs text-[#5D6473]">
-          <Link href="/" className="hover:text-[#17233B] underline">← Back to website</Link>
+        <p className="text-center text-xs text-[#526056]">
+          <Link href="/" className="hover:text-[#0F1412] underline">← Back to website</Link>
         </p>
       </div>
     </div>

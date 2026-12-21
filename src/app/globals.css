@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --ns-navy: #17233b;
-  --ns-navy-soft: #223252;
-  --ns-purple: #6554c0;
-  --ns-purple-dark: #5242ab;
-  --ns-lavender: #f0edfa;
-  --ns-offwhite: #faf9f6;
-  --ns-teal: #8ab9b0;
-  --ns-teal-deep: #3d7b70;
-  --ns-charcoal: #292d36;
-  --ns-muted: #5d6473;
-  --ns-border: #e6e2da;
+  --ns-navy: #0f1412;
+  --ns-navy-soft: #18221d;
+  --ns-purple: #15803d;
+  --ns-purple-dark: #116631;
+  --ns-lavender: #eaf5ee;
+  --ns-offwhite: #f8faf8;
+  --ns-teal: #4ade80;
+  --ns-teal-deep: #166534;
+  --ns-charcoal: #232925;
+  --ns-muted: #526056;
+  --ns-border: #dfe6e0;
   --ns-white: #ffffff;
 }
 
@@ -78,7 +78,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Subtle editorial grid pattern */
 .bg-editorial-dots {
-  background-image: radial-gradient(rgba(23, 35, 59, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 20, 18, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

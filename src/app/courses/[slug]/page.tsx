@@ -75,9 +75,9 @@ export default async function CourseDetailPage({
   };
 
   return (
-    <div className="bg-[#FAF9F6] pb-20">
+    <div className="bg-[#F8FAF8] pb-20">
       {/* Hero */}
-      <section className="bg-[#17233B] text-white py-12 sm:py-16">
+      <section className="bg-[#0F1412] text-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="[&_nav]:text-white/60 [&_a:hover]:text-white [&_span]:text-white">
             <Breadcrumbs
@@ -91,7 +91,7 @@ export default async function CourseDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold text-[#8AB9B0]">
+              <span className="inline-flex rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold text-[#4ADE80]">
                 {COURSE_CATEGORY_LABELS[course.category]}
               </span>
               <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white leading-[1.1] tracking-tight">
@@ -103,22 +103,22 @@ export default async function CourseDetailPage({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
                 <div className="rounded-xl bg-white/8 border border-white/10 p-3">
-                  <Clock className="h-4 w-4 text-[#8AB9B0] mb-1" />
+                  <Clock className="h-4 w-4 text-[#4ADE80] mb-1" />
                   <p className="text-white/60">Duration</p>
                   <p className="font-semibold text-white">{course.duration}</p>
                 </div>
                 <div className="rounded-xl bg-white/8 border border-white/10 p-3">
-                  <Layers className="h-4 w-4 text-[#8AB9B0] mb-1" />
+                  <Layers className="h-4 w-4 text-[#4ADE80] mb-1" />
                   <p className="text-white/60">Level</p>
                   <p className="font-semibold text-white">{course.level}</p>
                 </div>
                 <div className="rounded-xl bg-white/8 border border-white/10 p-3">
-                  <Globe2 className="h-4 w-4 text-[#8AB9B0] mb-1" />
+                  <Globe2 className="h-4 w-4 text-[#4ADE80] mb-1" />
                   <p className="text-white/60">Language</p>
                   <p className="font-semibold text-white">{course.language}</p>
                 </div>
                 <div className="rounded-xl bg-white/8 border border-white/10 p-3">
-                  <Calendar className="h-4 w-4 text-[#8AB9B0] mb-1" />
+                  <Calendar className="h-4 w-4 text-[#4ADE80] mb-1" />
                   <p className="text-white/60">Next Batch</p>
                   <p className="font-semibold text-white truncate">{course.nextBatchDate}</p>
                 </div>
@@ -152,33 +152,33 @@ export default async function CourseDetailPage({
             )}
 
             <section className="space-y-3">
-              <h2 className="font-heading text-2xl font-bold text-[#17233B]">Program Overview</h2>
-              <p className="text-[15.5px] leading-[1.75] text-[#5D6473]">{course.overview}</p>
-              <p className="text-sm font-medium text-[#17233B] pt-1">Format: {course.format}</p>
+              <h2 className="font-heading text-2xl font-bold text-[#0F1412]">Program Overview</h2>
+              <p className="text-[15.5px] leading-[1.75] text-[#526056]">{course.overview}</p>
+              <p className="text-sm font-medium text-[#0F1412] pt-1">Format: {course.format}</p>
             </section>
 
             <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-white border border-[#E6E2DA] p-6 space-y-3">
-                <h3 className="font-heading text-lg font-bold text-[#17233B] flex items-center gap-2">
-                  <Users2 className="h-5 w-5 text-[#6554C0]" /> Who Should Enrol
+              <div className="rounded-2xl bg-white border border-[#DFE6E0] p-6 space-y-3">
+                <h3 className="font-heading text-lg font-bold text-[#0F1412] flex items-center gap-2">
+                  <Users2 className="h-5 w-5 text-[#15803D]" /> Who Should Enrol
                 </h3>
-                <ul className="space-y-2 text-[14px] text-[#5D6473]">
+                <ul className="space-y-2 text-[14px] text-[#526056]">
                   {course.whoShouldEnrol.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#3D7B70] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#166534] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl bg-white border border-[#E6E2DA] p-6 space-y-3">
-                <h3 className="font-heading text-lg font-bold text-[#17233B] flex items-center gap-2">
-                  <GraduationCap className="h-5 w-5 text-[#6554C0]" /> Eligibility Criteria
+              <div className="rounded-2xl bg-white border border-[#DFE6E0] p-6 space-y-3">
+                <h3 className="font-heading text-lg font-bold text-[#0F1412] flex items-center gap-2">
+                  <GraduationCap className="h-5 w-5 text-[#15803D]" /> Eligibility Criteria
                 </h3>
-                <ul className="space-y-2 text-[14px] text-[#5D6473]">
+                <ul className="space-y-2 text-[14px] text-[#526056]">
                   {course.eligibility.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#3D7B70] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#166534] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -187,11 +187,11 @@ export default async function CourseDetailPage({
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-heading text-2xl font-bold text-[#17233B]">Learning Outcomes</h2>
+              <h2 className="font-heading text-2xl font-bold text-[#0F1412]">Learning Outcomes</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {course.outcomes.map((out) => (
-                  <div key={out} className="rounded-xl bg-white border border-[#E6E2DA] p-4 flex items-start gap-2.5 text-[14px] text-[#292D36]">
-                    <CheckCircle2 className="h-4 w-4 text-[#6554C0] shrink-0 mt-0.5" />
+                  <div key={out} className="rounded-xl bg-white border border-[#DFE6E0] p-4 flex items-start gap-2.5 text-[14px] text-[#232925]">
+                    <CheckCircle2 className="h-4 w-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>{out}</span>
                   </div>
                 ))}
@@ -199,22 +199,22 @@ export default async function CourseDetailPage({
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-heading text-2xl font-bold text-[#17233B]">Detailed Curriculum &amp; Fees</h2>
+              <h2 className="font-heading text-2xl font-bold text-[#0F1412]">Detailed Curriculum &amp; Fees</h2>
               <CourseCurriculumAndCheckout course={course} />
             </section>
 
             <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-white border border-[#E6E2DA] p-6 space-y-2">
-                <h3 className="font-heading text-lg font-bold text-[#17233B] flex items-center gap-2">
-                  <Award className="h-5 w-5 text-[#3D7B70]" /> Certification Details
+              <div className="rounded-2xl bg-white border border-[#DFE6E0] p-6 space-y-2">
+                <h3 className="font-heading text-lg font-bold text-[#0F1412] flex items-center gap-2">
+                  <Award className="h-5 w-5 text-[#166534]" /> Certification Details
                 </h3>
-                <p className="text-[14px] leading-relaxed text-[#5D6473]">{course.certificationInfo}</p>
+                <p className="text-[14px] leading-relaxed text-[#526056]">{course.certificationInfo}</p>
               </div>
-              <div className="rounded-2xl bg-white border border-[#E6E2DA] p-6 space-y-2">
-                <h3 className="font-heading text-lg font-bold text-[#17233B] flex items-center gap-2">
-                  <Briefcase className="h-5 w-5 text-[#3D7B70]" /> Internship / Applied Practice
+              <div className="rounded-2xl bg-white border border-[#DFE6E0] p-6 space-y-2">
+                <h3 className="font-heading text-lg font-bold text-[#0F1412] flex items-center gap-2">
+                  <Briefcase className="h-5 w-5 text-[#166534]" /> Internship / Applied Practice
                 </h3>
-                <p className="text-[14px] leading-relaxed text-[#5D6473]">
+                <p className="text-[14px] leading-relaxed text-[#526056]">
                   {course.internshipInfo || "Practical assignments, case reflections, and live role-play discussions are embedded into coursework."}
                 </p>
               </div>
@@ -222,17 +222,17 @@ export default async function CourseDetailPage({
 
             {courseFaculty.length > 0 && (
               <section className="space-y-4">
-                <h2 className="font-heading text-2xl font-bold text-[#17233B]">Program Faculty</h2>
+                <h2 className="font-heading text-2xl font-bold text-[#0F1412]">Program Faculty</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {courseFaculty.map((f) => (
-                    <div key={f.id} className="rounded-2xl bg-white border border-[#E6E2DA] p-5 flex items-start gap-4">
+                    <div key={f.id} className="rounded-2xl bg-white border border-[#DFE6E0] p-5 flex items-start gap-4">
                       <div className={`h-12 w-12 shrink-0 rounded-xl ${f.accent} text-white font-heading font-bold flex items-center justify-center`}>
                         {f.initials}
                       </div>
                       <div>
-                        <p className="font-heading font-bold text-[#17233B]">{f.name}</p>
-                        <p className="text-xs font-semibold text-[#6554C0]">{f.qualification}</p>
-                        <p className="text-xs text-[#5D6473] mt-1">{f.experienceYears} experience</p>
+                        <p className="font-heading font-bold text-[#0F1412]">{f.name}</p>
+                        <p className="text-xs font-semibold text-[#15803D]">{f.qualification}</p>
+                        <p className="text-xs text-[#526056] mt-1">{f.experienceYears} experience</p>
                       </div>
                     </div>
                   ))}
@@ -242,12 +242,12 @@ export default async function CourseDetailPage({
 
             {course.faqs.length > 0 && (
               <section className="space-y-4">
-                <h2 className="font-heading text-2xl font-bold text-[#17233B]">Program FAQs</h2>
+                <h2 className="font-heading text-2xl font-bold text-[#0F1412]">Program FAQs</h2>
                 <div className="space-y-3">
                   {course.faqs.map((faq) => (
-                    <div key={faq.question} className="rounded-2xl bg-white border border-[#E6E2DA] p-5 space-y-1.5">
-                      <h3 className="font-heading font-bold text-[#17233B]">{faq.question}</h3>
-                      <p className="text-[14px] text-[#5D6473] leading-relaxed">{faq.answer}</p>
+                    <div key={faq.question} className="rounded-2xl bg-white border border-[#DFE6E0] p-5 space-y-1.5">
+                      <h3 className="font-heading font-bold text-[#0F1412]">{faq.question}</h3>
+                      <p className="text-[14px] text-[#526056] leading-relaxed">{faq.answer}</p>
                     </div>
                   ))}
                 </div>
@@ -257,14 +257,14 @@ export default async function CourseDetailPage({
 
           {/* Sticky Sidebar Enquiry */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
-            <div className="rounded-2xl bg-white border border-[#E6E2DA] p-5 flex items-center justify-between">
+            <div className="rounded-2xl bg-white border border-[#DFE6E0] p-5 flex items-center justify-between">
               <div>
-                <p className="text-xs text-[#5D6473]">Indicative Tuition</p>
-                <p className="font-heading text-2xl font-extrabold text-[#17233B]">{formatInr(course.feeInr)}</p>
+                <p className="text-xs text-[#526056]">Indicative Tuition</p>
+                <p className="font-heading text-2xl font-extrabold text-[#0F1412]">{formatInr(course.feeInr)}</p>
               </div>
               <Link
                 href="/courses"
-                className="text-xs font-semibold text-[#6554C0] hover:underline"
+                className="text-xs font-semibold text-[#15803D] hover:underline"
               >
                 Compare →
               </Link>
@@ -280,8 +280,8 @@ export default async function CourseDetailPage({
         </div>
 
         {/* Related Courses */}
-        <section className="mt-20 pt-14 border-t border-[#E6E2DA] space-y-6">
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#17233B]">Related Programs</h2>
+        <section className="mt-20 pt-14 border-t border-[#DFE6E0] space-y-6">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0F1412]">Related Programs</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {related.map((c) => (
               <CourseCard key={c.id} course={c} />

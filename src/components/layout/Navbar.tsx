@@ -39,8 +39,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 transition-all duration-200",
         scrolled
-          ? "bg-[#FAF9F6]/92 backdrop-blur-md border-b border-[#E6E2DA] shadow-[0_1px_12px_rgba(23,35,59,0.04)]"
-          : "bg-[#FAF9F6]/95 border-b border-transparent"
+          ? "bg-[#F8FAF8]/92 backdrop-blur-md border-b border-[#DFE6E0] shadow-[0_1px_12px_rgba(15,20,18,0.04)]"
+          : "bg-[#F8FAF8]/95 border-b border-transparent"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -58,8 +58,8 @@ export function Navbar() {
                   className={cn(
                     "px-3.5 py-2 rounded-lg text-[14px] font-medium transition-colors",
                     active
-                      ? "text-[#17233B] bg-[#F0EDFA]"
-                      : "text-[#5D6473] hover:text-[#17233B] hover:bg-black/[0.03]"
+                      ? "text-[#0F1412] bg-[#EAF5EE]"
+                      : "text-[#526056] hover:text-[#0F1412] hover:bg-black/[0.03]"
                   )}
                 >
                   {item.label}
@@ -71,14 +71,14 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-medium text-[#17233B] hover:text-[#6554C0] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-medium text-[#0F1412] hover:text-[#15803D] transition-colors"
             >
               <UserCircle2 className="h-4 w-4" aria-hidden="true" />
               Login
             </Link>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#17233B] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#6554C0] transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1412] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#15803D] transition-colors shadow-sm"
             >
               Explore Courses
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E6E2DA] bg-white text-[#17233B] hover:bg-[#F0EDFA] transition-colors"
+            className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#DFE6E0] bg-white text-[#0F1412] hover:bg-[#EAF5EE] transition-colors"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
@@ -104,7 +104,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="xl:hidden overflow-hidden border-b border-[#E6E2DA] bg-white"
+            className="xl:hidden overflow-hidden border-b border-[#DFE6E0] bg-white"
           >
             <nav className="px-4 py-4 space-y-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((item) => {
@@ -118,19 +118,19 @@ export function Navbar() {
                     className={cn(
                       "block rounded-xl px-4 py-3 text-[15px] font-medium transition-colors",
                       active
-                        ? "bg-[#F0EDFA] text-[#17233B]"
-                        : "text-[#5D6473] hover:bg-[#FAF9F6] hover:text-[#17233B]"
+                        ? "bg-[#EAF5EE] text-[#0F1412]"
+                        : "text-[#526056] hover:bg-[#F8FAF8] hover:text-[#0F1412]"
                     )}
                   >
                     {item.label}
                   </Link>
                 );
               })}
-              <div className="pt-3 mt-3 border-t border-[#E6E2DA] flex flex-col gap-2">
+              <div className="pt-3 mt-3 border-t border-[#DFE6E0] flex flex-col gap-2">
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E6E2DA] px-4 py-3 text-[15px] font-medium text-[#17233B]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFE6E0] px-4 py-3 text-[15px] font-medium text-[#0F1412]"
                 >
                   <UserCircle2 className="h-4 w-4" />
                   Login / Admin Portal
@@ -138,7 +138,7 @@ export function Navbar() {
                 <Link
                   href="/courses"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#17233B] px-4 py-3 text-[15px] font-semibold text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1412] px-4 py-3 text-[15px] font-semibold text-white"
                 >
                   Explore Courses
                   <ArrowUpRight className="h-4 w-4" />

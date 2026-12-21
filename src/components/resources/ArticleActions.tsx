@@ -35,16 +35,16 @@ export function ArticleActions({ article }: { article: Article }) {
       <button
         type="button"
         onClick={share}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E2DA] bg-white px-4 py-2 text-xs font-semibold text-[#17233B] hover:border-[#17233B] cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#DFE6E0] bg-white px-4 py-2 text-xs font-semibold text-[#0F1412] hover:border-[#0F1412] cursor-pointer"
       >
-        {copied ? <Check className="h-3.5 w-3.5 text-[#3D7B70]" /> : <Share2 className="h-3.5 w-3.5" />}
+        {copied ? <Check className="h-3.5 w-3.5 text-[#166534]" /> : <Share2 className="h-3.5 w-3.5" />}
         {copied ? "Link Copied" : "Share Article"}
       </button>
       {article.downloadLabel && (
         <button
           type="button"
           onClick={downloadGuide}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#17233B] px-5 py-2 text-xs font-semibold text-white hover:bg-[#6554C0] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#0F1412] px-5 py-2 text-xs font-semibold text-white hover:bg-[#15803D] cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           {article.downloadLabel}

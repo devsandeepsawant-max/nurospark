@@ -84,39 +84,39 @@ export function RazorpayCheckoutModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#17233B]/60 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1412]/60 backdrop-blur-xs p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-white p-7 border border-[#E6E2DA] shadow-2xl relative"
+        className="w-full max-w-md rounded-3xl bg-white p-7 border border-[#DFE6E0] shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close checkout"
-          className="absolute top-5 right-5 h-8 w-8 inline-flex items-center justify-center rounded-full border border-[#E6E2DA] text-[#5D6473] cursor-pointer"
+          className="absolute top-5 right-5 h-8 w-8 inline-flex items-center justify-center rounded-full border border-[#DFE6E0] text-[#526056] cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         {receipt ? (
           <div className="text-center space-y-4 py-4">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#8AB9B0]/20 text-[#3D7B70]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#4ADE80]/20 text-[#166534]">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h3 className="font-heading text-xl font-bold text-[#17233B]">
+            <h3 className="font-heading text-xl font-bold text-[#0F1412]">
               {receipt.mode === "demo" ? "Sandbox Registration Confirmed" : "Payment Verified"}
             </h3>
-            <p className="text-sm text-[#5D6473]">
+            <p className="text-sm text-[#526056]">
               Server-side HMAC signature verification succeeded for <strong>{course.title}</strong>.
             </p>
-            <div className="rounded-xl bg-[#FAF9F6] border border-[#E6E2DA] p-4 text-left text-sm space-y-1">
-              <div className="flex justify-between"><span className="text-[#5D6473]">Receipt</span><strong>{receipt.receiptNumber}</strong></div>
-              <div className="flex justify-between"><span className="text-[#5D6473]">Amount</span><strong>{formatInr(receipt.amountInr)}</strong></div>
-              <div className="flex justify-between"><span className="text-[#5D6473]">Mode</span><strong className="uppercase">{receipt.mode}</strong></div>
+            <div className="rounded-xl bg-[#F8FAF8] border border-[#DFE6E0] p-4 text-left text-sm space-y-1">
+              <div className="flex justify-between"><span className="text-[#526056]">Receipt</span><strong>{receipt.receiptNumber}</strong></div>
+              <div className="flex justify-between"><span className="text-[#526056]">Amount</span><strong>{formatInr(receipt.amountInr)}</strong></div>
+              <div className="flex justify-between"><span className="text-[#526056]">Mode</span><strong className="uppercase">{receipt.mode}</strong></div>
             </div>
             {receipt.mode === "demo" && (
               <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
@@ -126,7 +126,7 @@ export function RazorpayCheckoutModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full rounded-xl bg-[#17233B] py-3 text-sm font-semibold text-white cursor-pointer"
+              className="w-full rounded-xl bg-[#0F1412] py-3 text-sm font-semibold text-white cursor-pointer"
             >
               Done
             </button>
@@ -134,8 +134,8 @@ export function RazorpayCheckoutModal({
         ) : (
           <form onSubmit={handleCheckout} className="space-y-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#6554C0]">Secure Registration</p>
-              <h3 className="font-heading text-xl font-bold text-[#17233B] mt-1">{course.title}</h3>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#15803D]">Secure Registration</p>
+              <h3 className="font-heading text-xl font-bold text-[#0F1412] mt-1">{course.title}</h3>
             </div>
 
             {course.installmentAvailable && (
@@ -143,18 +143,18 @@ export function RazorpayCheckoutModal({
                 <button
                   type="button"
                   onClick={() => setPlan("FULL")}
-                  className={`rounded-xl border p-3 text-left text-xs cursor-pointer ${plan === "FULL" ? "border-[#6554C0] bg-[#F0EDFA]" : "border-[#E6E2DA]"}`}
+                  className={`rounded-xl border p-3 text-left text-xs cursor-pointer ${plan === "FULL" ? "border-[#15803D] bg-[#EAF5EE]" : "border-[#DFE6E0]"}`}
                 >
-                  <span className="block font-bold text-[#17233B]">Full Payment</span>
-                  <span className="text-[#5D6473]">{formatInr(course.feeInr)}</span>
+                  <span className="block font-bold text-[#0F1412]">Full Payment</span>
+                  <span className="text-[#526056]">{formatInr(course.feeInr)}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setPlan("INSTALLMENT")}
-                  className={`rounded-xl border p-3 text-left text-xs cursor-pointer ${plan === "INSTALLMENT" ? "border-[#6554C0] bg-[#F0EDFA]" : "border-[#E6E2DA]"}`}
+                  className={`rounded-xl border p-3 text-left text-xs cursor-pointer ${plan === "INSTALLMENT" ? "border-[#15803D] bg-[#EAF5EE]" : "border-[#DFE6E0]"}`}
                 >
-                  <span className="block font-bold text-[#17233B]">Installment (50%)</span>
-                  <span className="text-[#5D6473]">{formatInr(Math.ceil(course.feeInr / 2))} now</span>
+                  <span className="block font-bold text-[#0F1412]">Installment (50%)</span>
+                  <span className="text-[#526056]">{formatInr(Math.ceil(course.feeInr / 2))} now</span>
                 </button>
               </div>
             )}
@@ -165,7 +165,7 @@ export function RazorpayCheckoutModal({
               placeholder="Full Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D2DDD4] bg-[#F8FAF8] px-4 py-2.5 text-sm"
             />
             <input
               type="email"
@@ -173,7 +173,7 @@ export function RazorpayCheckoutModal({
               placeholder="Email Address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D2DDD4] bg-[#F8FAF8] px-4 py-2.5 text-sm"
             />
             <input
               type="tel"
@@ -181,7 +181,7 @@ export function RazorpayCheckoutModal({
               placeholder="Phone / WhatsApp (+91...)"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#D2DDD4] bg-[#F8FAF8] px-4 py-2.5 text-sm"
             />
 
             {error && <p className="text-xs text-red-700 bg-red-50 rounded-lg p-2.5">{error}</p>}
@@ -189,14 +189,14 @@ export function RazorpayCheckoutModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#17233B] py-3.5 text-sm font-semibold text-white hover:bg-[#6554C0] transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1412] py-3.5 text-sm font-semibold text-white hover:bg-[#15803D] transition-colors cursor-pointer disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
               Proceed · {formatInr(dueNow)}
             </button>
 
-            <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#5D6473]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#3D7B70]" />
+            <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#526056]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#166534]" />
               Razorpay backend-verified checkout · HMAC-SHA256 signed
             </p>
           </form>

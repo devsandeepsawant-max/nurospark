@@ -94,19 +94,19 @@ export function EnquiryForm({
     return (
       <div
         className={cn(
-          "rounded-2xl bg-white border border-[#8AB9B0]/40 p-8 text-center space-y-4 shadow-sm",
+          "rounded-2xl bg-white border border-[#4ADE80]/40 p-8 text-center space-y-4 shadow-sm",
           className
         )}
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#8AB9B0]/20 text-[#3D7B70]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#4ADE80]/20 text-[#166534]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="font-heading text-xl font-bold text-[#17233B]">Enquiry Submitted</h3>
-        <p className="text-[15px] text-[#5D6473] max-w-sm mx-auto">{successMsg}</p>
+        <h3 className="font-heading text-xl font-bold text-[#0F1412]">Enquiry Submitted</h3>
+        <p className="text-[15px] text-[#526056] max-w-sm mx-auto">{successMsg}</p>
         <button
           type="button"
           onClick={() => setSuccessMsg(null)}
-          className="text-sm font-semibold text-[#6554C0] hover:underline"
+          className="text-sm font-semibold text-[#15803D] hover:underline"
         >
           Submit another enquiry
         </button>
@@ -115,12 +115,12 @@ export function EnquiryForm({
   }
 
   const inputCls =
-    "w-full rounded-xl border border-[#DDD8CE] bg-[#FAF9F6] px-4 py-3 text-[14px] text-[#17233B] placeholder:text-[#8B919E] focus:bg-white focus:border-[#6554C0] focus:outline-none focus:ring-2 focus:ring-[#6554C0]/15 transition-colors";
+    "w-full rounded-xl border border-[#D2DDD4] bg-[#F8FAF8] px-4 py-3 text-[14px] text-[#0F1412] placeholder:text-[#8B919E] focus:bg-white focus:border-[#15803D] focus:outline-none focus:ring-2 focus:ring-[#15803D]/15 transition-colors";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn("rounded-2xl bg-white border border-[#E6E2DA] p-6 sm:p-8 shadow-sm space-y-4", className)}
+      className={cn("rounded-2xl bg-white border border-[#DFE6E0] p-6 sm:p-8 shadow-sm space-y-4", className)}
       noValidate
     >
       {/* Honeypot field */}
@@ -136,7 +136,7 @@ export function EnquiryForm({
 
       <div className={cn("grid gap-4", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2")}>
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">Full Name *</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">Full Name *</label>
           <input
             type="text"
             required
@@ -147,7 +147,7 @@ export function EnquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">Email Address *</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">Email Address *</label>
           <input
             type="email"
             required
@@ -158,7 +158,7 @@ export function EnquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">WhatsApp Number *</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">WhatsApp Number *</label>
           <input
             type="tel"
             required
@@ -169,7 +169,7 @@ export function EnquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">City</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">City</label>
           <input
             type="text"
             placeholder="e.g., Noida, Mumbai, Dubai"
@@ -182,7 +182,7 @@ export function EnquiryForm({
 
       <div className={cn("grid gap-4", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2")}>
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">Interested Program</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">Interested Program</label>
           {programs.length > 0 ? (
             <select
               value={interestedIn}
@@ -209,7 +209,7 @@ export function EnquiryForm({
           )}
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">Educational Background</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">Educational Background</label>
           <select
             value={background}
             onChange={(e) => setBackground(e.target.value)}
@@ -228,7 +228,7 @@ export function EnquiryForm({
 
       {showMessage && (
         <div>
-          <label className="block text-xs font-semibold text-[#17233B] mb-1.5">How can we help?</label>
+          <label className="block text-xs font-semibold text-[#0F1412] mb-1.5">How can we help?</label>
           <textarea
             rows={3}
             placeholder="Share your goals, preferred batch timing, or questions..."
@@ -239,12 +239,12 @@ export function EnquiryForm({
         </div>
       )}
 
-      <label className="flex items-start gap-2.5 text-xs text-[#5D6473] leading-relaxed cursor-pointer pt-1">
+      <label className="flex items-start gap-2.5 text-xs text-[#526056] leading-relaxed cursor-pointer pt-1">
         <input
           type="checkbox"
           checked={consentGiven}
           onChange={(e) => setConsentGiven(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-[#DDD8CE] text-[#6554C0] focus:ring-[#6554C0]"
+          className="mt-0.5 h-4 w-4 rounded border-[#D2DDD4] text-[#15803D] focus:ring-[#15803D]"
         />
         <span>
           I consent to NuroSpark contacting me via phone, WhatsApp, or email regarding my enquiry. We keep personal details strictly confidential.
@@ -260,14 +260,14 @@ export function EnquiryForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#17233B] px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-[#6554C0] disabled:opacity-60 transition-colors shadow-sm cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1412] px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-[#15803D] disabled:opacity-60 transition-colors shadow-sm cursor-pointer"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
         {ctaLabel}
       </button>
 
-      <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#5D6473]">
-        <ShieldCheck className="h-3.5 w-3.5 text-[#3D7B70]" aria-hidden="true" />
+      <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#526056]">
+        <ShieldCheck className="h-3.5 w-3.5 text-[#166534]" aria-hidden="true" />
         Zero spam. Protected submission &amp; transparent guidance.
       </p>
     </form>

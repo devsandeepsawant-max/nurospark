@@ -5,7 +5,7 @@ import type { SiteSettings } from "@/lib/types";
 
 export function Footer({ contact }: { contact: SiteSettings["contact"] }) {
   return (
-    <footer className="bg-[#17233B] text-white/85 pt-16 pb-10 border-t border-white/10">
+    <footer className="bg-[#0F1412] text-white/85 pt-16 pb-10 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/12">
           <div className="lg:col-span-4 space-y-5">
@@ -13,7 +13,7 @@ export function Footer({ contact }: { contact: SiteSettings["contact"] }) {
             <p className="text-[14px] leading-relaxed text-white/70 max-w-sm">
               Practical psychology education, structured counselling training, confidential therapy sessions, and guided self-reflection tools designed for India and global learners.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-xs text-[#8AB9B0]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-1.5 text-xs text-[#4ADE80]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               {contact.legalName}
             </div>
@@ -62,23 +62,23 @@ export function Footer({ contact }: { contact: SiteSettings["contact"] }) {
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Contact Office</h3>
             <ul className="space-y-3 text-[14px] text-white/75">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#8AB9B0] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{contact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[#8AB9B0] shrink-0" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#4ADE80] shrink-0" aria-hidden="true" />
                 <a href={`tel:${contact.phonePrimary}`} className="hover:text-white transition-colors">
                   {contact.phonePrimary}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[#8AB9B0] shrink-0" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#4ADE80] shrink-0" aria-hidden="true" />
                 <a href={`tel:${contact.phoneSecondary}`} className="hover:text-white transition-colors">
                   {contact.phoneSecondary}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[#8AB9B0] shrink-0" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#4ADE80] shrink-0" aria-hidden="true" />
                 <a href={`mailto:${contact.email}`} className="hover:text-white transition-colors">
                   {contact.email}
                 </a>

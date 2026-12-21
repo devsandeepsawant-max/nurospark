@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { Course, CourseCategory } from "@/lib/types";
 import { CourseCard } from "@/components/courses/CourseCard";
@@ -42,13 +43,20 @@ export function ProgramExplorer({ courses }: { courses: Course[] }) {
                 aria-selected={isSelected}
                 onClick={() => setActive(tab.value)}
                 className={cn(
-                  "shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold transition-all cursor-pointer border",
+                  "relative shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors cursor-pointer border",
                   isSelected
-                    ? "bg-[#17233B] text-white border-[#17233B] shadow-xs"
-                    : "bg-white text-[#5D6473] border-[#E6E2DA] hover:text-[#17233B] hover:border-[#17233B]/30"
+                    ? "text-white border-[#0F1412]"
+                    : "bg-white text-[#526056] border-[#DFE6E0] hover:text-[#0F1412] hover:border-[#0F1412]/30"
                 )}
               >
-                {tab.label}
+                {isSelected && (
+                  <motion.span
+                    layoutId="homeProgramTab"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#0F1412]"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
@@ -56,23 +64,38 @@ export function ProgramExplorer({ courses }: { courses: Course[] }) {
 
         <Link
           href={active === "ALL" ? "/courses" : `/courses?category=${active}`}
-          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#6554C0] hover:text-[#17233B] transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#15803D] hover:text-[#0F1412] transition-colors shrink-0"
         >
           View All Programs ({courses.length})
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((course) => (
-          <CourseCard key={course.id} course={course} />
-        ))}
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.24 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filtered.map((course, idx) => (
+            <motion.div
+              key={course.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, delay: idx * 0.04 }}
+            >
+              <CourseCard course={course} />
+            </motion.div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
 
-      <p className="text-[12px] text-[#5D6473]">
+      <p className="text-[12px] text-[#526056]">
         * Indicative program fees shown for catalog preview — confirm latest cohort tuition, university collaboration details, and installment schedules with admissions. Editable in Admin CMS.
       </p>
     </div>
   );
 }
-

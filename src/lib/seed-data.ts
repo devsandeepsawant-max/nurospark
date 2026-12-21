@@ -109,7 +109,7 @@ export const SEED_FACULTY: Faculty[] = [
     featured: true,
     needsVerification: false,
     initials: "VS",
-    accent: "bg-[#17233B]",
+    accent: "bg-[#0F1412]",
   },
   {
     id: "fac-kriti",
@@ -125,7 +125,7 @@ export const SEED_FACULTY: Faculty[] = [
     verificationNote:
       "Existing site pages list both 'Kriti Kamal' (10+ yrs) and 'Kritika Singh' (12+ yrs). Reconcile display name and exact credential details in Admin.",
     initials: "KS",
-    accent: "bg-[#6554C0]",
+    accent: "bg-[#15803D]",
   },
   {
     id: "fac-radhika",
@@ -139,7 +139,7 @@ export const SEED_FACULTY: Faculty[] = [
     featured: true,
     needsVerification: false,
     initials: "RK",
-    accent: "bg-[#3D7B70]",
+    accent: "bg-[#166534]",
   },
   {
     id: "fac-kavita",
@@ -153,7 +153,7 @@ export const SEED_FACULTY: Faculty[] = [
     featured: true,
     needsVerification: false,
     initials: "KM",
-    accent: "bg-[#223252]",
+    accent: "bg-[#18221D]",
   },
   {
     id: "fac-sudha",
@@ -186,7 +186,7 @@ export const SEED_COUNSELLORS: Counsellor[] = [
     bio: "Provides a structured, compassionate therapeutic space grounded in evidence-based practices for adults navigating stress, overwhelm, and personal transitions.",
     availability: ["10:00 AM", "11:30 AM", "3:00 PM", "5:00 PM"],
     initials: "RK",
-    accent: "bg-[#3D7B70]",
+    accent: "bg-[#166534]",
     isActive: true,
   },
   {
@@ -203,7 +203,7 @@ export const SEED_COUNSELLORS: Counsellor[] = [
     bio: "Works closely with parents, educators, and young people to address emotional wellbeing, behavioural patterns, and healthy family communication.",
     availability: ["11:00 AM", "2:00 PM", "4:30 PM", "6:00 PM"],
     initials: "KM",
-    accent: "bg-[#17233B]",
+    accent: "bg-[#0F1412]",
     isActive: true,
   },
   {
@@ -220,7 +220,7 @@ export const SEED_COUNSELLORS: Counsellor[] = [
     bio: "Supports working professionals and students facing workplace pressure, self-doubt, and career crossroads with calm, practical dialogue.",
     availability: ["10:30 AM", "1:00 PM", "4:00 PM", "6:30 PM"],
     initials: "SI",
-    accent: "bg-[#6554C0]",
+    accent: "bg-[#15803D]",
     isActive: true,
     needsVerification: true,
   },
@@ -238,7 +238,7 @@ export const SEED_COUNSELLORS: Counsellor[] = [
     bio: "Creates an empathetic, non-judgmental space exploring relational dynamics, boundary setting, and mindful digital habits.",
     availability: ["9:30 AM", "12:00 PM", "3:30 PM", "5:30 PM"],
     initials: "AD",
-    accent: "bg-[#223252]",
+    accent: "bg-[#18221D]",
     isActive: true,
     needsVerification: true,
   },
@@ -274,7 +274,7 @@ export const SEED_COUNSELLORS: Counsellor[] = [
     bio: "Brings practical insight to emotional intelligence, interpersonal conflict resolution, and sustainable work-life balance.",
     availability: ["11:00 AM", "2:30 PM", "5:00 PM", "7:00 PM"],
     initials: "RM",
-    accent: "bg-[#3D7B70]",
+    accent: "bg-[#166534]",
     isActive: true,
     needsVerification: true,
   },

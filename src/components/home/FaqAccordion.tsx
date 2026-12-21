@@ -10,7 +10,7 @@ export function FaqAccordion({ items }: { items: FAQItem[] }) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-[#E6E2DA] rounded-2xl border border-[#E6E2DA] bg-white overflow-hidden">
+    <div className="divide-y divide-[#DFE6E0] rounded-2xl border border-[#DFE6E0] bg-white overflow-hidden">
       {items.map((item) => {
         const isOpen = openId === item.id;
         return (
@@ -19,20 +19,20 @@ export function FaqAccordion({ items }: { items: FAQItem[] }) {
               type="button"
               onClick={() => setOpenId(isOpen ? null : item.id)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left hover:bg-[#F8FAF8] transition-colors cursor-pointer"
             >
               <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6554C0] mb-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#15803D] mb-1">
                   {item.category}
                 </span>
-                <span className="font-heading text-[16px] sm:text-[17px] font-semibold text-[#17233B]">
+                <span className="font-heading text-[16px] sm:text-[17px] font-semibold text-[#0F1412]">
                   {item.question}
                 </span>
               </div>
               <span
                 className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E6E2DA] text-[#17233B] transition-transform duration-200",
-                  isOpen && "rotate-45 bg-[#F0EDFA] border-[#6554C0]/30 text-[#6554C0]"
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DFE6E0] text-[#0F1412] transition-transform duration-200",
+                  isOpen && "rotate-45 bg-[#EAF5EE] border-[#15803D]/30 text-[#15803D]"
                 )}
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
@@ -47,7 +47,7 @@ export function FaqAccordion({ items }: { items: FAQItem[] }) {
                   transition={{ duration: 0.24 }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-6 text-[15px] leading-relaxed text-[#5D6473] max-w-3xl">
+                  <p className="px-6 pb-6 text-[15px] leading-relaxed text-[#526056] max-w-3xl">
                     {item.answer}
                   </p>
                 </motion.div>

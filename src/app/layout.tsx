@@ -5,6 +5,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StickyWhatsApp } from "@/components/layout/StickyWhatsApp";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { getStore } from "@/lib/store";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -66,13 +67,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${dmSans.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#292D36] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#F8FAF8] text-[#232925] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#17233B] focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0F1412] focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to main content
         </a>
+        <ScrollProgress />
         <AnnouncementBar announcement={settings.announcement} />
         <Navbar />
         <main id="main-content" className="flex-1">

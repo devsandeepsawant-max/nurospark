@@ -5,6 +5,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StickyWhatsApp } from "@/components/layout/StickyWhatsApp";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { getStore } from "@/lib/store";
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer contact={settings.contact} />
+        <ScrollToTop />
         <StickyWhatsApp whatsappNumber={settings.contact.whatsappNumber} />
         <script
           type="application/ld+json"

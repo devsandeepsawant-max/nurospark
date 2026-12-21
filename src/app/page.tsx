@@ -21,6 +21,7 @@ import { FacultyShowcase } from "@/components/home/FacultyShowcase";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 import { HeroInteractive } from "@/components/home/HeroInteractive";
 import { LearningJourneyInteractive } from "@/components/home/LearningJourneyInteractive";
+import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { formatShortDate } from "@/lib/utils";
 
@@ -90,6 +91,23 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <MarqueeStrip
+        variant="dark"
+        speedSec={34}
+        items={[
+          "Counselling Psychology",
+          "CBT & REBT Frameworks",
+          "Child & Parenting Psychology",
+          "Clinical Case Formulation",
+          "Positive Psychology",
+          "Industrial & Organisational Psychology",
+          "School Guidance & SEL",
+          "Career Psychometrics",
+          "ACT & DBT Skills",
+          "Leadership & Emotional Intelligence",
+        ]}
+      />
 
       <section className="py-16 sm:py-20 bg-[#F8FAF8]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -299,6 +317,21 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <MarqueeStrip
+        variant="light"
+        reverse
+        speedSec={30}
+        items={[
+          "School & College Counsellors",
+          "Child & Family Advisors",
+          "HR & Workplace Wellbeing",
+          "Mental Wellness Coaches",
+          "Corporate L&D Trainers",
+          "Community Mental Health Educators",
+          "Postgraduate Psychology Pathways",
+        ]}
+      />
 
       <section className="py-20 bg-[#F8FAF8]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">

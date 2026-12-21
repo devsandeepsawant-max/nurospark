@@ -6,91 +6,87 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Globe2, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
 
 const NEURO_NODES = [
-  { cx: 140, cy: 130, r: 5, delay: 0 },
-  { cx: 310, cy: 90, r: 4, delay: 0.4 },
-  { cx: 480, cy: 170, r: 6, delay: 0.8 },
-  { cx: 240, cy: 270, r: 5, delay: 1.1 },
-  { cx: 430, cy: 320, r: 4.5, delay: 0.3 },
-  { cx: 650, cy: 120, r: 5, delay: 0.9 },
-  { cx: 790, cy: 220, r: 6, delay: 0.2 },
-  { cx: 610, cy: 310, r: 4.5, delay: 1.3 },
-  { cx: 940, cy: 140, r: 5, delay: 0.6 },
-  { cx: 1080, cy: 270, r: 5.5, delay: 1.0 },
-  { cx: 880, cy: 390, r: 4.5, delay: 0.5 },
-  { cx: 700, cy: 470, r: 5, delay: 1.2 },
-  { cx: 340, cy: 450, r: 5, delay: 0.7 },
-  { cx: 170, cy: 410, r: 4, delay: 1.4 },
-  { cx: 520, cy: 480, r: 5.5, delay: 0.1 },
+  { cx: 140, cy: 130, r: 4.5 },
+  { cx: 310, cy: 90, r: 4 },
+  { cx: 480, cy: 170, r: 5 },
+  { cx: 240, cy: 270, r: 4.5 },
+  { cx: 430, cy: 320, r: 4 },
+  { cx: 650, cy: 120, r: 4.5 },
+  { cx: 790, cy: 220, r: 5 },
+  { cx: 610, cy: 310, r: 4 },
+  { cx: 940, cy: 140, r: 4.5 },
+  { cx: 1080, cy: 270, r: 5 },
+  { cx: 880, cy: 390, r: 4 },
+  { cx: 700, cy: 470, r: 4.5 },
+  { cx: 340, cy: 450, r: 4.5 },
+  { cx: 170, cy: 410, r: 4 },
+  { cx: 520, cy: 480, r: 5 },
 ];
 
 const NEURO_PATHS = [
-  "M140 130 Q 225 80 310 90 T 480 170 T 650 120 T 940 140",
-  "M140 130 Q 190 210 240 270 T 430 320 T 610 310 T 790 220 T 1080 270",
-  "M310 90 Q 380 210 430 320 T 520 480 T 700 470 T 880 390",
-  "M240 270 Q 190 340 170 410 T 340 450 T 520 480",
-  "M480 170 Q 545 240 610 310 T 700 470",
-  "M650 120 Q 720 170 790 220 T 880 390 T 1080 270",
+  { d: "M140 130 Q 225 80 310 90 T 480 170 T 650 120 T 940 140", dur: "14s", begin: "0s" },
+  { d: "M140 130 Q 190 210 240 270 T 430 320 T 610 310 T 790 220 T 1080 270", dur: "18s", begin: "-4s" },
+  { d: "M310 90 Q 380 210 430 320 T 520 480 T 700 470 T 880 390", dur: "16s", begin: "-2s" },
+  { d: "M240 270 Q 190 340 170 410 T 340 450 T 520 480", dur: "13s", begin: "-6s" },
+  { d: "M480 170 Q 545 240 610 310 T 700 470", dur: "12s", begin: "-3s" },
+  { d: "M650 120 Q 720 170 790 220 T 880 390 T 1080 270", dur: "15s", begin: "-7s" },
 ];
 
 function NeuroBackgroundGraphic() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_88%)]"
     >
-      <motion.svg
+      <svg
         viewBox="0 0 1200 600"
         preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full opacity-[0.22]"
-        initial={{ scale: 1 }}
-        animate={{ scale: [1, 1.03, 1], x: [0, -10, 0], y: [0, 6, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        className="h-full w-full opacity-[0.26]"
       >
         <defs>
-          <radialGradient id="neuroNodeGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#4ADE80" stopOpacity="0.9" />
+          <radialGradient id="signalGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#4ADE80" stopOpacity="1" />
+            <stop offset="55%" stopColor="#15803D" stopOpacity="0.65" />
             <stop offset="100%" stopColor="#15803D" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Synaptic connections */}
-        {NEURO_PATHS.map((d, idx) => (
-          <motion.path
-            key={d}
-            d={d}
+        {/* Steady curved neural pathways */}
+        {NEURO_PATHS.map((p, idx) => (
+          <path
+            key={p.d}
+            d={p.d}
             fill="none"
             stroke={idx % 2 === 0 ? "#15803D" : "#0F1412"}
-            strokeWidth="1.25"
-            strokeDasharray="6 8"
-            initial={{ pathLength: 0.7, strokeDashoffset: 0, opacity: 0.35 }}
-            animate={{ strokeDashoffset: [0, -56], opacity: [0.28, 0.55, 0.28] }}
-            transition={{
-              strokeDashoffset: { duration: 14 + idx * 2, repeat: Infinity, ease: "linear" },
-              opacity: { duration: 6 + idx, repeat: Infinity, ease: "easeInOut" },
-            }}
+            strokeOpacity="0.32"
+            strokeWidth="1.35"
           />
         ))}
 
-        {/* Pulsing neural nodes */}
-        {NEURO_NODES.map((node, idx) => (
-          <g key={`${node.cx}-${node.cy}`}>
-            <motion.circle
-              cx={node.cx}
-              cy={node.cy}
-              r={node.r * 4.5}
-              fill="url(#neuroNodeGlow)"
-              animate={{ scale: [0.9, 1.35, 0.9], opacity: [0.25, 0.65, 0.25] }}
-              transition={{
-                duration: 4.5 + (idx % 3),
-                delay: node.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-            <circle cx={node.cx} cy={node.cy} r={node.r} fill="#15803D" fillOpacity="0.7" />
+        {/* Steady anchor nodes (no blinking) */}
+        {NEURO_NODES.map((node) => (
+          <circle
+            key={`${node.cx}-${node.cy}`}
+            cx={node.cx}
+            cy={node.cy}
+            r={node.r}
+            fill="#15803D"
+            fillOpacity="0.45"
+          />
+        ))}
+
+        {/* Smoothly flowing signals moving slowly from point to point */}
+        {NEURO_PATHS.map((p) => (
+          <g key={`flow-${p.d}`}>
+            <circle r="11" fill="url(#signalGlow)">
+              <animateMotion dur={p.dur} begin={p.begin} repeatCount="indefinite" path={p.d} />
+            </circle>
+            <circle r="3.2" fill="#15803D">
+              <animateMotion dur={p.dur} begin={p.begin} repeatCount="indefinite" path={p.d} />
+            </circle>
           </g>
         ))}
-      </motion.svg>
+      </svg>
     </div>
   );
 }
@@ -98,14 +94,14 @@ function NeuroBackgroundGraphic() {
 export function HeroInteractive({ programCount }: { programCount: number }) {
   return (
     <section className="relative overflow-hidden min-h-[100svh] flex items-center py-12 sm:py-16 bg-[#F8FAF8]">
-      <div className="absolute inset-0 bg-editorial-dots opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-editorial-dots opacity-35 pointer-events-none" />
       <NeuroBackgroundGraphic />
 
       {/* Subtle ambient green glow */}
       <motion.div
         aria-hidden="true"
-        animate={{ scale: [1, 1.08, 1], opacity: [0.3, 0.48, 0.3] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ x: [0, 18, 0], y: [0, -12, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         className="pointer-events-none absolute -top-24 right-[8%] h-96 w-96 rounded-full bg-[#4ADE80]/20 blur-3xl"
       />
 
@@ -123,7 +119,7 @@ export function HeroInteractive({ programCount }: { programCount: number }) {
               transition={{ delay: 0.08, duration: 0.4 }}
               className="inline-flex items-center gap-2 rounded-full bg-[#EAF5EE]/90 backdrop-blur-xs border border-[#15803D]/25 px-4 py-1.5 text-[12.5px] font-semibold text-[#0F1412]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#15803D] animate-pulse" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true" />
               Practical Psychology Education · India &amp; Global
             </motion.div>
 

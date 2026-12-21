@@ -44,7 +44,7 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[74px] items-center justify-between gap-4">
+        <div className="flex min-h-[84px] sm:min-h-[98px] py-2 items-center justify-between gap-4">
           <BrandLogo />
 
           <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">

@@ -8,7 +8,7 @@ export function BrandLogo({ dark = false, className }: { dark?: boolean; classNa
       href="/"
       className={cn(
         "inline-flex items-center group focus-visible:outline-[#15803D] relative shrink-0",
-        dark && "rounded-xl bg-white px-3 py-1.5 shadow-sm ring-1 ring-white/20",
+        dark && "rounded-xl bg-white px-3.5 py-2 shadow-sm ring-1 ring-white/20",
         className
       )}
       aria-label="NuroSpark Home"
@@ -16,12 +16,12 @@ export function BrandLogo({ dark = false, className }: { dark?: boolean; classNa
       <Image
         src="/images/ns-logo.webp"
         alt="NuroSpark — Psychology for better life"
-        width={184}
-        height={52}
+        width={368}
+        height={104}
         priority
         className={cn(
-          "w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]",
-          dark ? "h-8 sm:h-9" : "h-10 sm:h-11"
+          "w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]",
+          dark ? "h-14 sm:h-16" : "h-16 sm:h-20 lg:h-[88px]"
         )}
       />
     </Link>

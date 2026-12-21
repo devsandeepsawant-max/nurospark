@@ -175,10 +175,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 bg-[#0F1412] text-white">
+      <section className="py-20 sm:py-24 bg-[#EAF5EE] border-t border-[#DFE6E0]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            dark
             align="center"
             eyebrow="Your Learning Journey"
             title="Discover → Learn → Practice → Get Certified → Grow"

@@ -47,7 +47,7 @@ export function Navbar() {
         <div className="flex min-h-[84px] sm:min-h-[98px] py-2 items-center justify-between gap-4">
           <BrandLogo />
 
-          <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden xl:flex items-center gap-0.5 shrink-0" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
@@ -56,7 +56,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "px-3.5 py-2 rounded-lg text-[14px] font-medium transition-colors",
+                    "px-3 py-2 rounded-lg text-[14px] font-medium whitespace-nowrap transition-colors",
                     active
                       ? "text-[#0F1412] bg-[#EAF5EE]"
                       : "text-[#526056] hover:text-[#0F1412] hover:bg-black/[0.03]"

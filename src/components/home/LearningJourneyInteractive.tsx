@@ -55,24 +55,24 @@ export function LearningJourneyInteractive() {
               whileHover={{ y: -4 }}
               whileTap={{ scale: 0.98 }}
               className={cn(
-                "relative text-left rounded-2xl p-6 space-y-3 border transition-colors cursor-pointer",
+                "relative text-left rounded-2xl p-6 space-y-3 border transition-all cursor-pointer",
                 isActive
-                  ? "bg-white/[0.12] border-[#4ADE80]/60 shadow-[0_12px_30px_-10px_rgba(74,222,128,0.2)]"
-                  : "bg-white/[0.05] border-white/10 hover:border-white/25"
+                  ? "bg-white border-[#15803D] shadow-[0_14px_32px_-12px_rgba(21,128,61,0.22)]"
+                  : "bg-white/80 border-[#DFE6E0] hover:bg-white hover:border-[#15803D]/40"
               )}
             >
               {isActive && (
                 <motion.span
                   layoutId="journeyActiveBar"
-                  className="absolute inset-x-6 top-0 h-[2px] rounded-full bg-[#4ADE80]"
+                  className="absolute inset-x-6 top-0 h-[3px] rounded-full bg-[#15803D]"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}
-              <span className="font-heading text-xs font-bold tracking-[0.16em] text-[#4ADE80]">
+              <span className="font-heading text-xs font-bold tracking-[0.16em] text-[#15803D]">
                 {item.step}
               </span>
-              <h3 className="font-heading text-[19px] font-bold text-white">{item.title}</h3>
-              <p className="text-[13.5px] leading-relaxed text-white/70">{item.desc}</p>
+              <h3 className="font-heading text-[19px] font-bold text-[#0F1412]">{item.title}</h3>
+              <p className="text-[13.5px] leading-relaxed text-[#526056]">{item.desc}</p>
             </motion.button>
           );
         })}
@@ -83,14 +83,13 @@ export function LearningJourneyInteractive() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="rounded-2xl bg-white/[0.07] border border-white/12 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
+        className="rounded-2xl bg-white border border-[#DFE6E0] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm shadow-xs"
       >
-        <span className="font-semibold text-[#4ADE80]">
+        <span className="font-semibold text-[#15803D]">
           Step {current.step} · {current.title}
         </span>
-        <span className="text-white/85">{current.highlight}</span>
+        <span className="text-[#232925]">{current.highlight}</span>
       </motion.div>
     </div>
   );
 }
-
